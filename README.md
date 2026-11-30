@@ -1,5 +1,7 @@
 # BORROWED PIXELS
 
+[English README](README.en.md) · [기여 안내](CONTRIBUTING.md) · [개발 로드맵](docs/OPEN_SOURCE_ROADMAP.md)
+
 **게임 엔진 없이 C++20과 Win32 API만으로 만든 2D 액션 게임**입니다. 1.44MB 게임개발 공모전(2026.08 ~ 2026.09)에 개인 출품했습니다.
 
 세계의 TILE은 정확히 1,440개입니다. 전투에서는 자기 몸을 이루는 TILE을 떼어 충전·발사하고, 부딪혀 흩어진 TILE을 회수해 다시 씁니다. 만남이 끝나면 TILE의 소유권이 세 가지 결산안 중 하나로 다시 나뉘며(총 9회), 앞선 결산이 마지막에 열리는 엔딩(5개 중)을 좌우합니다.
@@ -45,7 +47,7 @@ const std::uint8_t initial = static_cast<std::uint8_t>(syllable / 588u);
 const std::uint8_t vowel = static_cast<std::uint8_t>((syllable % 588u) / 28u);
 const std::uint8_t final = static_cast<std::uint8_t>(syllable % 28u);
 ```
-테스트가 11,172자 전체를 그려 셀 밖으로 넘치는 픽셀이 0개인지 확인합니다(`T03_PASS ... hangul_syllables=11172`).
+테스트는 11,172자 각각의 비트맵이 비어 있지 않은지 확인하고, 전체 비트맵의 해시를 기준값과 비교합니다(`T03_PASS ... hangul_syllables=11172`).
 
 ### 3. 항상 합이 1,440인 두 개의 원장
 TILE의 물리적 위치(12개 계정)와 소유권(12명)을 각각 `uint16_t[12]` 원장으로 관리합니다. 모든 이동은 **복사본에 적용 → 불변식 검사 → 통과할 때만 커밋**합니다([`src/bp_physical_ledger.cpp#L95-L101`](src/bp_physical_ledger.cpp#L95-L101)).
@@ -134,7 +136,7 @@ cmake --build --preset contest
 
 빌드 결과와 실행 파일은 Git 추적에서 제외됩니다. 저장소를 새로 복제한 경우 위 명령으로 실행 파일을 생성하세요.
 
-기준 문서와 배포 폴더는 다음 명령으로 검증할 수 있습니다. 배포 검증은 공모전용 빌드 후 실행합니다.
+기준 문서, 배포 파일 구성, 용량을 각각 확인하는 명령입니다. 새 빌드의 크기가 동결본과 다르면 배포 README에 기록된 용량과 일치하지 않아 구성 검증이 실패합니다. [배포 검증 안내](CONTRIBUTING.md#contest-package-checks)에서 새 빌드와 동결본의 검증 방법을 확인할 수 있습니다.
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File tools/verify_authority.ps1
