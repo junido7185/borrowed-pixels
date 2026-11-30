@@ -1,6 +1,6 @@
 # Contributing to BORROWED PIXELS
 
-Start with the [English README](README.en.md) or [한국어 README](README.md) for setup and gameplay. While the license scope is under review, use issues to report bugs, propose changes, or discuss which files a patch would touch. Check the published license scope before reusing source.
+Start with the [English README](README.en.md) or [한국어 README](README.md) for setup and gameplay. The [MIT-licensed Hangul directory](modules/hangul-bitmap/) accepts improvements to the API, examples, and tests. Use issues to report bugs or discuss proposed changes in the rest of the game. Check the license scope before reusing source.
 
 ## Report an issue
 

@@ -23,3 +23,8 @@
 - Latin 5×7 bitmap과 한글 8×12 자모 조합은 저장소 원본 코드이며 외부 폰트 파일을 사용하지 않는다.
 - 구현 과정은 AI-assisted였고 Human Director가 지시·검토했다. 크레딧에는 `AI-assisted design and implementation; human-directed and reviewed`를 사실대로 표시한다.
 - 이미지·폰트·음원·엔진·third-party runtime 등 외부 런타임 에셋은 0개다.
+
+## 한글 비트맵 모듈
+
+- 기존 `src/bp_font.cpp`의 자모 획과 글리프 조합 코드를 [독립 C++20 모듈](../modules/hangul-bitmap/)로 분리했다. 게임도 동일한 구현을 빌드한다.
+- 모듈 디렉터리의 코드, 테스트, 예제와 문서는 DEV_SLIME의 승인에 따라 [MIT 라이선스](../modules/hangul-bitmap/LICENSE)를 적용한다. 공모전 배포본의 권리 고지는 [배포 폴더](../dist/contest/LICENSES.txt)에 있다.

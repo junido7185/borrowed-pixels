@@ -4,7 +4,7 @@ BORROWED PIXELS provides a reference implementation of a compact native game. Th
 
 ## 1. Prepare the repository
 
-- Review the [contest and source provenance](OPEN_SOURCE_REVIEW.md) and publish a precise license scope after the maintainer verifies the rights and approves publication.
+- Review the [contest and source provenance](OPEN_SOURCE_REVIEW.md) and document the [MIT license scope for Hangul Bitmap](../modules/hangul-bitmap/LICENSE).
 - Document the Windows build and the Linux headless test path in [English](../README.en.md) alongside the [Korean portfolio](../README.md).
 - Record the test, replay, and package baselines before changing the runtime. Use the [T14 handoff](handoffs/T14/OUTPUT.md) as the frozen contest reference.
 
