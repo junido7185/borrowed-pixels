@@ -1,5 +1,6 @@
 #pragma once
 
+#include "bp/hangul_bitmap.h"
 #include "bp_render.h"
 
 #include <cstddef>
@@ -12,8 +13,6 @@ inline constexpr std::int32_t kLatinGlyphHeight = 7;
 inline constexpr std::int32_t kLatinAdvance = 6;
 inline constexpr std::int32_t kLatinSpaceAdvance = 4;
 inline constexpr std::int32_t kLatinLineHeight = 8;
-inline constexpr std::int32_t kHangulGlyphWidth = 8;
-inline constexpr std::int32_t kHangulGlyphHeight = 12;
 inline constexpr std::int32_t kHangulAdvance = 9;
 inline constexpr std::int32_t kHangulLineHeight = 13;
 inline constexpr std::size_t kLatinGlyphCount = 59;
@@ -29,9 +28,6 @@ bool DrawLatin(
     PaletteColor color,
     std::int32_t scale = 1) noexcept;
 
-bool ComposeHangulGlyph(
-    std::uint32_t codepoint,
-    std::uint8_t (&rows)[kHangulGlyphHeight]) noexcept;
 bool DrawHangulSyllable(
     PixelBuffer buffer,
     std::int32_t x,

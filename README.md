@@ -1,5 +1,7 @@
 # BORROWED PIXELS
 
+[English README](README.en.md) · [기여 안내](CONTRIBUTING.md) · [개발 로드맵](docs/OPEN_SOURCE_ROADMAP.md)
+
 **게임 엔진 없이 C++20과 Win32 API만으로 만든 2D 액션 게임**입니다. 1.44MB 게임개발 공모전(2026.08 ~ 2026.09)에 개인 출품했습니다.
 
 세계의 TILE은 정확히 1,440개입니다. 전투에서는 자기 몸을 이루는 TILE을 떼어 충전·발사하고, 부딪혀 흩어진 TILE을 회수해 다시 씁니다. 만남이 끝나면 TILE의 소유권이 세 가지 결산안 중 하나로 다시 나뉘며(총 9회), 앞선 결산이 마지막에 열리는 엔딩(5개 중)을 좌우합니다.
@@ -38,14 +40,14 @@
 - [`tools/measure_dist.ps1`](tools/measure_dist.ps1)이 내부 상한 1,350,000 B와 공모전 상한을 매 빌드마다 검사합니다. 실행 파일 크기는 첫 플랫폼 빌드 126,464 B에서 최종 290,304 B까지 단계별로 기록했습니다.
 
 ### 2. 한글 11,172자를 코드로 조합하는 비트맵 폰트
-유니코드 한글 음절을 초성·중성·종성으로 분해하고, 모음 모양에 따라 8×12 셀 안의 배치 상자를 바꿉니다([`src/bp_font.cpp#L289-L321`](src/bp_font.cpp#L289-L321)).
+유니코드 한글 음절을 초성·중성·종성으로 분해하고, 모음 모양에 따라 8×12 셀 안의 배치 상자를 바꿉니다([모듈 소스](modules/hangul-bitmap/src/hangul_bitmap.cpp)).
 ```cpp
 const std::uint32_t syllable = codepoint - 0xAC00u;
 const std::uint8_t initial = static_cast<std::uint8_t>(syllable / 588u);
 const std::uint8_t vowel = static_cast<std::uint8_t>((syllable % 588u) / 28u);
 const std::uint8_t final = static_cast<std::uint8_t>(syllable % 28u);
 ```
-테스트가 11,172자 전체를 그려 셀 밖으로 넘치는 픽셀이 0개인지 확인합니다(`T03_PASS ... hangul_syllables=11172`).
+테스트는 11,172자 각각의 비트맵이 비어 있지 않은지 확인하고, 전체 비트맵의 해시를 기준값과 비교합니다(`T03_PASS ... hangul_syllables=11172`). 게임에 내장된 코드를 [한글 비트맵 모듈](modules/hangul-bitmap/README.ko.md)로 따로 빌드해 사용할 수 있습니다.
 
 ### 3. 항상 합이 1,440인 두 개의 원장
 TILE의 물리적 위치(12개 계정)와 소유권(12명)을 각각 `uint16_t[12]` 원장으로 관리합니다. 모든 이동은 **복사본에 적용 → 불변식 검사 → 통과할 때만 커밋**합니다([`src/bp_physical_ledger.cpp#L95-L101`](src/bp_physical_ledger.cpp#L95-L101)).
@@ -79,8 +81,8 @@ README의 GIF는 포트폴리오 정리 중(2026-10-13) Claude Code로 만든 �
 - **원 개발 환경:** Windows x64, MSVC. 빌드·자동 테스트·배포 폴더 검증과 실제 창 실행 캡처를 [`tools/verify_rc.ps1`](tools/verify_rc.ps1)로 수행했습니다([`docs/evidence/T14/`](docs/evidence/T14/)).
 - **GCC 재실행 (2026-10-13):** 포트폴리오 정리 중 Claude Code로 Linux GCC 13.3에서 `src/`(Win32 계층 제외)와 `tests/`를 빌드해 실행했습니다. 4,096틱 골든 리플레이 해시(`0x61646592`)가 GCC 빌드에서도 일치했고, 13개 스위트의 검사 횟수도 MSVC 기록과 모두 같았습니다([`docs/evidence/portfolio/gcc-linux-test-results.txt`](docs/evidence/portfolio/gcc-linux-test-results.txt)). 테스트 파일 하나가 MSVC 전용 CRT 함수(`fopen_s`, `_dupenv_s`)를 써서 호환 헤더 [`tools/portfolio/msvc_shim.h`](tools/portfolio/msvc_shim.h)를 붙였습니다. 다시 실행하는 방법은 다음과 같습니다.
   ```sh
-  g++ -std=c++20 -O2 -include tools/portfolio/msvc_shim.h -DBP_TEST=1 -DBP_ENABLE_ASSERTS=1 -Isrc \
-      tests/*.cpp $(ls src/*.cpp | grep -v bp_win32.cpp) -o bp_test
+  g++ -std=c++20 -O2 -include tools/portfolio/msvc_shim.h -DBP_TEST=1 -DBP_ENABLE_ASSERTS=1 -Isrc -Imodules/hangul-bitmap/include \
+      tests/*.cpp $(ls src/*.cpp | grep -v bp_win32.cpp) modules/hangul-bitmap/src/hangul_bitmap.cpp -o bp_test
   env -u BP_T03_EVIDENCE_DIR ./bp_test
   ```
   `BP_T03_EVIDENCE_DIR`를 지정하면 T03이 증거 이미지 8장을 쓰면서 검사가 8회 늘어납니다(`checks=5035232`). 지정하지 않으면 MSVC 기록과 같은 `5035224`입니다.
@@ -134,7 +136,7 @@ cmake --build --preset contest
 
 빌드 결과와 실행 파일은 Git 추적에서 제외됩니다. 저장소를 새로 복제한 경우 위 명령으로 실행 파일을 생성하세요.
 
-기준 문서와 배포 폴더는 다음 명령으로 검증할 수 있습니다. 배포 검증은 공모전용 빌드 후 실행합니다.
+기준 문서, 배포 파일 구성, 용량을 각각 확인하는 명령입니다. 새 빌드의 크기가 동결본과 다르면 배포 README에 기록된 용량과 일치하지 않아 구성 검증이 실패합니다. [배포 검증 안내](CONTRIBUTING.md#contest-package-checks)에서 새 빌드와 동결본의 검증 방법을 확인할 수 있습니다.
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File tools/verify_authority.ps1
@@ -190,4 +192,4 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools/measure_dist.ps1 -Path
 
 제작: [@junido7185](https://github.com/junido7185). 설계·명세·검증을 주도하고 구현에는 AI 코딩 에이전트(Codex)를 사용했습니다. 게임 내 크레딧 표기는 `DEV_SLIME`입니다.
 
-별도의 오픈소스 라이선스는 지정되어 있지 않습니다. 권리와 출처는 [권리 대장](docs/RIGHTS_LOG.md), [제작 출처 기록](docs/PROVENANCE.md), [배포 고지](dist/contest/LICENSES.txt)를 참고하세요.
+[MIT 라이선스](modules/hangul-bitmap/LICENSE)는 한글 비트맵 모듈 디렉터리에 적용합니다. 공모전 배포본에는 기존 [배포 고지](dist/contest/LICENSES.txt)가 적용됩니다. [권리 대장](docs/RIGHTS_LOG.md) · [제작 출처 기록](docs/PROVENANCE.md)

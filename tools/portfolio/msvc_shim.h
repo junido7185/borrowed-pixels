@@ -1,8 +1,8 @@
 // GCC/Clang shim for the MSVC-only CRT calls used by tests/bp_render_font_ui_tests.cpp
 // (fopen_s, _dupenv_s). Portfolio tooling only; the shipped build never includes it.
 //
-//   g++ -std=c++20 -O2 -include tools/portfolio/msvc_shim.h -DBP_TEST=1 -DBP_ENABLE_ASSERTS=1 -Isrc \
-//       tests/*.cpp $(ls src/*.cpp | grep -v bp_win32.cpp) -o bp_test
+//   g++ -std=c++20 -O2 -include tools/portfolio/msvc_shim.h -DBP_TEST=1 -DBP_ENABLE_ASSERTS=1 -Isrc -Imodules/hangul-bitmap/include \
+//       tests/*.cpp $(ls src/*.cpp | grep -v bp_win32.cpp) modules/hangul-bitmap/src/hangul_bitmap.cpp -o bp_test
 //   env -u BP_T03_EVIDENCE_DIR ./bp_test
 //
 // Leave BP_T03_EVIDENCE_DIR unset to match the MSVC check counts in docs/evidence/T14:

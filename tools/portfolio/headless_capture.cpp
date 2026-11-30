@@ -5,7 +5,7 @@
 // every Nth rendered 320x180 frame as a PPM. No window, audio or OS input is
 // involved, so this builds with any C++20 compiler:
 //
-//   g++ -std=c++20 -O2 -Isrc tools/portfolio/headless_capture.cpp $(ls src/*.cpp | grep -v bp_win32) -o headless_capture
+//   g++ -std=c++20 -O2 -Isrc -Imodules/hangul-bitmap/include tools/portfolio/headless_capture.cpp $(ls src/*.cpp | grep -v bp_win32) modules/hangul-bitmap/src/hangul_bitmap.cpp -o headless_capture
 //   mkdir -p cap && ./headless_capture 2700 3 cap
 //   python3 tools/portfolio/make_gifs.py cap docs/portfolio
 //
