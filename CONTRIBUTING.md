@@ -32,6 +32,6 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools/verify_authority.ps1
 powershell -NoProfile -ExecutionPolicy Bypass -File tools/measure_dist.ps1 -Path dist/contest -InternalCap 1350000 -HardCap 1474560
 ```
 
-`tools/verify_dist_contents.ps1` checks the three-file layout and the total recorded in the package's README. Use it on the frozen package or an isolated staging directory with current metadata. A fresh build can change the byte count in the frozen README. The [CI staging script](https://github.com/junido7185/borrowed-pixels/blob/ae4ba8e094ea64658f2b14dab1f308a1cb96e00c/tools/stage_ci_dist.ps1) shows how to validate freshly staged files.
+`tools/verify_dist_contents.ps1` checks the three-file layout and the total recorded in the package's README. Use it on the frozen package or an isolated staging directory with current metadata. A fresh build can change the byte count in the frozen README. The [CI staging script](tools/stage_ci_dist.ps1) validates a fresh build under `build/ci/`, updates the staged notices and writes SHA-256 checksums.
 
 The original `tools/verify_rc.ps1` includes that strict distribution check and launches the game for a window capture. Run it on an isolated checkout. Use `-EvidenceDir build/rc-validation` to place fresh evidence under `build/`. The [T14 handoff](docs/handoffs/T14/OUTPUT.md) records the contest baseline, and the [human checklist](docs/handoffs/T14/HUMAN_CHECKLIST.md) covers manual play and clean-PC verification.

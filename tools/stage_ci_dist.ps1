@@ -13,9 +13,17 @@ try {
     foreach ($name in @('BorrowedPixels.exe','README.txt','LICENSES.txt')) {
         Copy-Item -LiteralPath (Join-Path 'dist/contest' $name) -Destination $stage
     }
+    $utf8 = [System.Text.UTF8Encoding]::new($false)
+    $hangulLicensePath = Join-Path $root 'modules/hangul-bitmap/LICENSE'
+    if (Test-Path -LiteralPath $hangulLicensePath -PathType Leaf) {
+        $stagedLicensePath = Join-Path $stage 'LICENSES.txt'
+        $gameNotice = [IO.File]::ReadAllText($stagedLicensePath, $utf8).TrimEnd()
+        $hangulNotice = [IO.File]::ReadAllText($hangulLicensePath, $utf8).TrimEnd()
+        $notice = "$gameNotice`r`n`r`nHangul Bitmap module`r`n`r`n$hangulNotice`r`n"
+        [IO.File]::WriteAllText($stagedLicensePath, $notice, $utf8)
+    }
     # The archived README contains an old byte total. Update only the staged copy.
     $readme = Join-Path $stage 'README.txt'
-    $utf8 = [System.Text.UTF8Encoding]::new($false)
     $text = [IO.File]::ReadAllText($readme, $utf8)
     $pattern = 'EXTRACTED_TOTAL_BYTES=\d+'
     if ([regex]::Matches($text, $pattern).Count -ne 1) { throw 'Expected exactly one byte-total field' }
